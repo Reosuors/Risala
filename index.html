@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>رسالة | Risala — محادثات، ستوريات، بوتات ومحرّك سوبارو</title>
+  <meta name="theme-color" content="#0b141a" />
+  <meta name="description" content="منصة محادثات متكاملة مثل تيليجرام وواتساب مع ستوريات، قروبات عامة وخاصة، استوديو صنع بوتات، ومحرّك سوبارو الاختياري." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- AUTH SCREEN -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo-orb">⚡</div>
+        <div>
+          <h1 data-i18n="app_name">رسالة — Risala</h1>
+          <p data-i18n="auth_sub">محادثات فورية · ستوريات · بوتات · محرّك سوبارو</p>
+        </div>
+      </div>
+
+      <div class="auth-mode-badge" id="auth-firebase-badge">
+        <span class="dot"></span>
+        <span id="auth-firebase-badge-text">وضع فوري جاهز للتجربة · يدعم Firebase Phone OTP الحقيقي</span>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="phone" data-i18n="tab_phone">📱 رقم الهاتف (OTP)</button>
+        <button class="auth-tab" data-auth-tab="email" data-i18n="tab_email">✉️ البريد الإلكتروني</button>
+      </div>
+
+      <!-- Phone OTP Form -->
+      <div id="auth-phone-panel" class="auth-panel active">
+        <div id="phone-step-1">
+          <label class="field-label" data-i18n="lbl_name">الاسم الظاهر</label>
+          <input id="auth-name" class="input" type="text" placeholder="أحمد" value="أحمد" maxlength="32" />
+
+          <label class="field-label" data-i18n="lbl_username">اسم المستخدم (@)</label>
+          <input id="auth-username" class="input" type="text" placeholder="ahmad" value="ahmad" maxlength="24" dir="ltr" />
+
+          <label class="field-label" data-i18n="lbl_phone">رقم الهاتف</label>
+          <div class="phone-row" dir="ltr">
+            <select id="auth-country" class="input country-select">
+              <option value="+44">🇬🇧 +44</option>
+              <option value="+966">🇸🇦 +966</option>
+              <option value="+971">🇦🇪 +971</option>
+              <option value="+962">🇯🇴 +962</option>
+              <option value="+963">🇸🇾 +963</option>
+              <option value="+961">🇱🇧 +961</option>
+              <option value="+20">🇪🇬 +20</option>
+              <option value="+964">🇮🇶 +964</option>
+              <option value="+970">🇵🇸 +970</option>
+              <option value="+1">🇺🇸 +1</option>
+            </select>
+            <input id="auth-phone" class="input" type="tel" placeholder="7407785671" />
+          </div>
+          <div id="recaptcha-container"></div>
+          <button id="btn-send-otp" class="btn btn-primary btn-full" data-i18n="btn_send_otp">إرسال رمز التحقق SMS 📲</button>
+        </div>
+
+        <div id="phone-step-2" class="hidden">
+          <div class="otp-info" id="otp-info-box"></div>
+          <label class="field-label" data-i18n="lbl_otp">أدخل رمز التحقق (6 أرقام)</label>
+          <input id="auth-otp" class="input otp-input" type="text" inputmode="numeric" maxlength="6" placeholder="123456" dir="ltr" />
+          <div class="row-gap">
+            <button id="btn-verify-otp" class="btn btn-primary" style="flex:1" data-i18n="btn_verify">تأكيد ودخول ✅</button>
+            <button id="btn-back-phone" class="btn btn-ghost" data-i18n="btn_back">رجوع</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email Form -->
+      <div id="auth-email-panel" class="auth-panel">
+        <label class="field-label" data-i18n="lbl_name">الاسم الظاهر</label>
+        <input id="auth-email-name" class="input" type="text" placeholder="أحمد" value="أحمد" />
+        <label class="field-label" data-i18n="lbl_email">البريد الإلكتروني</label>
+        <input id="auth-email" class="input" type="email" placeholder="you@example.com" dir="ltr" />
+        <label class="field-label" data-i18n="lbl_pass">كلمة المرور</label>
+        <input id="auth-pass" class="input" type="password" placeholder="••••••••" dir="ltr" />
+        <button id="btn-email-login" class="btn btn-primary btn-full" data-i18n="btn_login">دخول / إنشاء حساب</button>
+      </div>
+
+      <div class="auth-footer">
+        <button id="btn-quick-demo" class="btn btn-soft btn-full" data-i18n="btn_quick_demo">⚡ دخول سريع فوري لتجربة كل الميزات</button>
+        <div class="auth-links">
+          <button id="btn-open-fb-from-auth" class="link-btn">🔥 ربط Firebase الحقيقي (SMS + شات فوري)</button>
+          <button id="btn-lang-auth" class="link-btn">EN / عربي</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Left Rail (Desktop) -->
+    <nav class="rail" aria-label="Main Navigation">
+      <div class="rail-top">
+        <button class="rail-avatar" id="btn-my-profile" title="ملفي الشخصي">أ</button>
+        <button class="rail-btn active" data-nav="chats" title="المحادثات">💬<span class="badge hidden" id="badge-chats"></span></button>
+        <button class="rail-btn" data-nav="groups" title="القروبات العامة والخاصة">👥</button>
+        <button class="rail-btn" data-nav="bots" title="استوديو البوتات">🤖</button>
+        <button class="rail-btn" data-nav="subaru" title="محرّك سوبارو">⚡<span class="subaru-dot hidden" id="rail-subaru-dot"></span></button>
+      </div>
+      <div class="rail-bottom">
+        <button class="rail-btn" id="btn-toggle-lang" title="عربي / EN">🌐</button>
+        <button class="rail-btn" id="btn-open-settings" title="الإعدادات وربط Firebase">⚙️</button>
+      </div>
+    </nav>
+
+    <!-- Sidebar Column -->
+    <aside class="sidebar" id="sidebar-panel">
+      <header class="sidebar-header">
+        <div class="brand-row">
+          <span class="brand-title" id="sidebar-title">رسالة</span>
+          <span class="live-pill" id="live-mode-pill" title="حالة الاتصال">فوري</span>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="btn-new-chat" title="محادثة / قروب جديد">➕</button>
+          <button class="icon-btn" id="btn-discover" title="اكتشف قروبات عامة">🧭</button>
+          <button class="icon-btn mobile-only" id="btn-mobile-settings" title="الإعدادات">⚙️</button>
+        </div>
+      </header>
+
+      <!-- Stories Strip -->
+      <section class="stories-strip" id="stories-strip" aria-label="الستوريات"></section>
+
+      <!-- Search + Filters -->
+      <div class="search-wrap">
+        <input id="chat-search" class="search-input" type="search" placeholder="ابحث عن محادثة، قروب، بوت أو @يوزر..." />
+      </div>
+      <div class="filter-pills" id="filter-pills">
+        <button class="pill active" data-filter="all">الكل</button>
+        <button class="pill" data-filter="dm">خاص</button>
+        <button class="pill" data-filter="public">قروبات عامة</button>
+        <button class="pill" data-filter="private">خاصة</button>
+        <button class="pill" data-filter="bot">بوتات</button>
+      </div>
+
+      <!-- Chat / Groups / Bots / Subaru Sidebar Body -->
+      <div class="sidebar-list" id="sidebar-list"></div>
+
+      <!-- Mobile Bottom Nav -->
+      <nav class="mobile-nav">
+        <button class="mnav-btn active" data-nav="chats">💬<span>المحادثات</span></button>
+        <button class="mnav-btn" data-nav="groups">👥<span>القروبات</span></button>
+        <button class="mnav-btn" data-nav="bots">🤖<span>البوتات</span></button>
+        <button class="mnav-btn" data-nav="subaru">⚡<span>سوبارو</span></button>
+      </nav>
+    </aside>
+
+    <!-- Main Chat Stage -->
+    <main class="chat-stage" id="chat-stage">
+      <div id="chat-empty" class="chat-empty">
+        <div class="empty-orb">⚡</div>
+        <h2>أهلاً بك في رسالة — Risala</h2>
+        <p>اختر محادثة أو أنشئ قروب عام/خاص، أو افتح <strong>استوديو البوتات 🤖</strong> أو فعّل <strong>محرّك سوبارو ⚡</strong> وجرّب كتابة <code>.الاوامر</code> في أي شات!</p>
+        <div class="empty-actions">
+          <button class="btn btn-primary" id="empty-new-group">➕ إنشاء قروب جديد</button>
+          <button class="btn btn-soft" id="empty-open-bots">🤖 استوديو البوتات</button>
+          <button class="btn btn-violet" id="empty-open-subaru">⚡ محرّك سوبارو</button>
+        </div>
+      </div>
+
+      <div id="chat-active" class="chat-active hidden">
+        <!-- Chat Top Bar -->
+        <header class="chat-header">
+          <div class="chat-header-main">
+            <button class="icon-btn mobile-only" id="btn-back-list">→</button>
+            <div class="avatar" id="chat-avatar"></div>
+            <div class="chat-meta" id="btn-open-chat-info" role="button" tabindex="0">
+              <div class="chat-title-row">
+                <h3 id="chat-title"></h3>
+                <span class="chat-type-tag" id="chat-type-tag"></span>
+              </div>
+              <span class="chat-sub" id="chat-sub"></span>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button class="icon-btn" id="btn-chat-search" title="بحث بالرسائل">🔍</button>
+            <button class="icon-btn" id="btn-chat-poll" title="إنشاء تصويت">📊</button>
+            <button class="icon-btn" id="btn-chat-info" title="معلومات القروب والبوتات">ℹ️</button>
+          </div>
+        </header>
+
+        <!-- In-chat search bar -->
+        <div id="inchat-search-bar" class="inchat-search hidden">
+          <input id="inchat-search-input" class="input" type="search" placeholder="ابحث داخل هذه المحادثة..." />
+          <button class="icon-btn" id="btn-close-inchat-search">✕</button>
+        </div>
+
+        <!-- Storage Category Bar (visible only in STORAGE system room) -->
+        <div id="storage-tabs" class="storage-tabs hidden">
+          <button class="pill active" data-scat="all">الكل</button>
+          <button class="pill" data-scat="text">📝 رسائل</button>
+          <button class="pill" data-scat="image">🖼️ صور</button>
+          <button class="pill" data-scat="audio">🎵 صوت</button>
+          <button class="pill" data-scat="file">📁 ملفات</button>
+          <button class="pill" data-scat="link">🔗 روابط</button>
+        </div>
+
+        <!-- Pinned Message Banner -->
+        <div id="pinned-banner" class="pinned-banner hidden">
+          <span class="pin-ic">📌</span>
+          <div class="pin-body">
+            <div class="pin-label">رسالة مثبّتة</div>
+            <div class="pin-text" id="pinned-text"></div>
+          </div>
+          <button class="icon-btn" id="btn-unpin-banner" title="إلغاء التثبيت">✕</button>
+        </div>
+
+        <!-- Messages Feed -->
+        <div class="messages-feed" id="messages-feed"></div>
+
+        <!-- Typing / Engine Indicator -->
+        <div id="typing-bar" class="typing-bar hidden"></div>
+
+        <!-- Reply Preview -->
+        <div id="reply-bar" class="reply-bar hidden">
+          <div class="reply-accent"></div>
+          <div class="reply-body">
+            <div class="reply-author" id="reply-author"></div>
+            <div class="reply-text" id="reply-text"></div>
+          </div>
+          <button class="icon-btn" id="btn-cancel-reply">✕</button>
+        </div>
+
+        <!-- Quick Subaru Command Bar (when Subaru engine is ON) -->
+        <div id="subaru-quickbar" class="subaru-quickbar hidden">
+          <span class="sq-tag">⚡ سوبارو</span>
+          <button class="sq-btn" data-cmd=".الاوامر">.الاوامر</button>
+          <button class="sq-btn" data-cmd=".فحص">.فحص</button>
+          <button class="sq-btn" data-cmd=".جدولة 5 أهلاً بكم في {قروب} الساعة {وقت} ☀️">.جدولة</button>
+          <button class="sq-btn" data-cmd=".احصائيات">.احصائيات</button>
+          <button class="sq-btn" data-cmd=".نرد">.نرد</button>
+          <button class="sq-btn" data-cmd=".qr https://risala-chat.sites.tab.bot">.qr</button>
+          <button class="sq-btn" data-cmd=".تهكير">.تهكير</button>
+        </div>
+
+        <!-- Composer -->
+        <footer class="composer" id="composer">
+          <label class="icon-btn" title="إرفاق صورة أو ملف">
+            📎
+            <input type="file" id="file-upload" class="hidden" accept="image/*,audio/*,.pdf,.zip,.txt,.js,.py" />
+          </label>
+          <button class="icon-btn" id="btn-voice-rec" title="تسجيل رسالة صوتية">🎙️</button>
+          <textarea id="msg-input" class="msg-input" rows="1" placeholder="اكتب رسالة أو أمر (.الاوامر) أو /أمر..."></textarea>
+          <button class="btn-send" id="btn-send" title="إرسال">➤</button>
+        </footer>
+        <div id="chat-locked-notice" class="locked-notice hidden">🔒 القروب مقفول — المشرفون فقط يمكنهم الإرسال (اكتب <code>.فتح</code> لفتحه)</div>
+      </div>
+    </main>
+
+    <!-- Right Info Drawer (Desktop & Modal on Mobile) -->
+    <aside class="info-drawer hidden" id="info-drawer">
+      <header class="drawer-header">
+        <h3 id="drawer-title">معلومات المحادثة</h3>
+        <button class="icon-btn" id="btn-close-drawer">✕</button>
+      </header>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- MODALS -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal" id="modal-box" role="dialog" aria-modal="true">
+      <header class="modal-header">
+        <h3 id="modal-title"></h3>
+        <button class="icon-btn" id="btn-close-modal">✕</button>
+      </header>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- STORY VIEWER OVERLAY -->
+  <div id="story-viewer" class="story-viewer hidden">
+    <div class="story-stage">
+      <div class="story-progress-row" id="story-progress-row"></div>
+      <div class="story-top">
+        <div class="story-user">
+          <div class="avatar sm" id="sv-avatar"></div>
+          <div>
+            <div id="sv-name" class="sv-name"></div>
+            <div id="sv-time" class="sv-time"></div>
+          </div>
+        </div>
+        <button class="icon-btn" id="btn-close-story">✕</button>
+      </div>
+      <div class="story-content" id="sv-content"></div>
+      <div class="story-nav-left" id="sv-prev"></div>
+      <div class="story-nav-right" id="sv-next"></div>
+      <div class="story-bottom">
+        <div class="story-reacts">
+          <button class="sreact" data-r="❤️">❤️</button>
+          <button class="sreact" data-r="🔥">🔥</button>
+          <button class="sreact" data-r="😂">😂</button>
+          <button class="sreact" data-r="😮">😮</button>
+        </div>
+        <div class="story-reply-row">
+          <input id="sv-reply-input" class="input" type="text" placeholder="رد على الستوري..." />
+          <button class="btn btn-primary" id="sv-reply-send">إرسال</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase-bridge.js"></script>
+  <script src="js/bot-engine.js"></script>
+  <script src="js/subaru-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

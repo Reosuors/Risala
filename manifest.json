@@ -1,0 +1,13 @@
+{
+  "name": "رسالة | Risala",
+  "short_name": "Risala",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b141a",
+  "theme_color": "#00a884",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    { "src": "assets/subaru.jpg", "sizes": "512x512", "type": "image/jpeg" }
+  ]
+}
